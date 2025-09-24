@@ -1,0 +1,117 @@
+.contact {
+  @include section-padding;
+  background: $background-alt;
+  
+  .container {
+    @include container;
+  }
+  
+  .section-title {
+    text-align: center;
+    margin-bottom: $spacing-xl;
+    font-size: $font-size-xxl;
+    
+    .highlight {
+      color: $primary-color;
+    }
+  }
+  
+  .contact-content {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xl;
+    
+    @include respond-to(lg) {
+      flex-direction: row;
+    }
+    
+    .contact-info {
+      flex: 1;
+      
+      h3 {
+        font-size: $font-size-xl;
+        margin-bottom: $spacing-md;
+      }
+      
+      p {
+        line-height: 1.6;
+        margin-bottom: $spacing-lg;
+      }
+      
+      .contact-details {
+        margin-bottom: $spacing-lg;
+        
+        .contact-item {
+          display: flex;
+          align-items: center;
+          margin-bottom: $spacing-md;
+          
+          i {
+            margin-right: $spacing-sm;
+            color: $primary-color;
+            font-size: $font-size-lg;
+            width: 24px;
+          }
+        }
+      }
+      
+      .social-links {
+        display: flex;
+        gap: $spacing-md;
+        
+        .social-link {
+          display: inline-block;
+          width: 40px;
+          height: 40px;
+          background: $primary-color;
+          color: $text-light;
+          border-radius: 50%;
+          @include flex-center;
+          transition: all 0.3s ease;
+          
+          &:hover {
+            background: darken($primary-color, 10%);
+            transform: translateY(-3px);
+          }
+        }
+      }
+    }
+    
+    .contact-form {
+      flex: 1;
+      background: $background-color;
+      padding: $spacing-lg;
+      border-radius: $border-radius;
+      box-shadow: $box-shadow;
+      
+      .form-group {
+        margin-bottom: $spacing-md;
+        
+        input, textarea {
+          width: 100%;
+          padding: $spacing-sm;
+          border: 1px solid #ddd;
+          border-radius: $border-radius-sm;
+          font-family: $font-primary;
+          font-size: $font-size-base;
+          
+          &:focus {
+            outline: none;
+            border-color: $primary-color;
+          }
+        }
+      }
+      
+      button {
+        @include button;
+        background: $primary-color;
+        color: $text-light;
+        width: 100%;
+        
+        &:hover {
+          background: darken($primary-color, 10%);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,381 @@
+// Importações
+@import 'variables';
+@import 'mixins';
+@import 'header';
+@import 'about';
+@import 'projects';
+@import 'contact';
+@import 'footer';
+
+// Estilos globais
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-primary;
+  color: $text-color;
+  line-height: 1.6;
+  background: $background-color;
+}
+
+// Estilos para a seção hero
+.hero {
+  @include section-padding;
+  padding-top: $spacing-xxl + 4rem;
+  @include flex-center;
+  flex-direction: column;
+  
+  @include respond-to(md) {
+    flex-direction: row;
+    min-height: 100vh;
+    padding-top: 0;
+  }
+  
+  .hero-content { 
+    margin: 12%;
+    flex: 1;
+    text-align: center;
+    
+    @include respond-to(md) {
+      text-align: left;
+    }
+    
+    h1 {
+      font-size: $font-size-xl;
+      margin-bottom: $spacing-md;
+      
+      @include respond-to(md) {
+        font-size: $font-size-xxl;
+      }
+      
+      .highlight {
+        color: $primary-color;
+      }
+    }
+    
+    p {
+      font-size: $font-size-lg;
+      margin-bottom: $spacing-lg;
+      color: #6c63ff; 
+      font-weight: bold;
+    } 
+    p:nth-of-type(2) {
+      color:gray; 
+      font-weight: bold ;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-sm;
+      
+      @include respond-to(sm) {
+        flex-direction: row;
+        justify-content: center;
+        
+        @include respond-to(md) {
+          justify-content: flex-start;
+        }
+      }
+      
+      .btn {
+        @include button;
+        
+        &.btn-primary {
+          background: $primary-color;
+          color: $text-light;
+          
+          &:hover {
+            background: darken($primary-color, 10%);
+          }
+        }
+        
+        &.btn-secondary {
+          background: transparent;
+          color: $primary-color;
+          border: 2px solid $primary-color;
+          
+          &:hover {
+            background: $primary-color;
+            color: $text-light;
+          }
+        }
+      }
+    }
+  }
+  
+  .hero-image {
+    flex: 1;
+    @include flex-center;
+    margin-top: $spacing-xl;
+    
+    @include respond-to(md) {
+      margin-top: 0;
+    }
+    
+    .image-placeholder {
+      width: 250px;
+      height: 250px;
+      background: linear-gradient(135deg, $primary-color, darken($primary-color, 15%));
+      border: 8px solid #6c63ff;
+      border-radius: 50%;
+      @include flex-center;
+      
+      @include respond-to(md) {
+        width: 350px;
+        height: 350px;
+      }
+      
+      i {
+        font-size: 8rem;
+        color: $text-light;
+        
+        @include respond-to(md) {
+          font-size: 10rem;
+        }
+      }
+    }
+  }
+}
+
+// Utilitários
+.container {
+  @include container;
+}
+
+.highlight {
+  color: $primary-color;
+}
+
+.section-title {
+  font-size: $font-size-xxl;
+  margin-bottom: $spacing-xl;
+  text-align: center;
+} 
+.hero-image, .about-image {
+  .image-placeholder {
+    border-radius: 50%;
+    overflow: hidden;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
+// Tamanhos específicos para cada seção
+.hero-image {
+  .image-placeholder {
+    width: 250px;
+    height: 250px;
+    
+    @include respond-to(md) {
+      width: 350px;
+      height: 350px;
+    }
+  }
+}
+
+.about-image {
+  .image-placeholder {
+    width: 300px;
+    height: 300px;
+    
+    @include respond-to(sm) {
+      width: 250px;
+      height: 250px;
+    }
+  }
+} 
+
+
+main {
+  padding: 0 $spacing-md;
+  
+  @include respond-to(md) {
+    padding: 0 $spacing-lg;
+  }
+  
+  // Ajuste específico para a hero section com navbar fixa
+  #home.hero {
+    padding-top: 80px; // Compensa a navbar fixa
+    
+    @include respond-to(md) {
+      padding-top: 0;
+    }
+  }
+}
+
+// Garantir que as sections tenham padding adequado
+.hero, .about, .projects, .contact {
+  .container {
+    padding: 0 $spacing-sm;
+    
+    @include respond-to(md) {
+      padding: 0;
+    }
+  }
+} 
+
+
+:root {
+  --color-primary: #007bff; 
+  --color-dark: #121218;
+  --color-dark-accent: #1a1a22;
+  --color-text-light: #f0f0f0;
+  --color-text-muted: #a0a0a0;
+  
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-xl: 3rem;
+  
+  --font-size-sm: clamp(0.8rem, 1.5vw, 0.9rem); // Tipografia fluida
+}
+
+.footer {
+  background: linear-gradient(150deg, var(--color-dark-accent), var(--color-dark));
+  color: var(--color-text-light);
+  padding: var(--spacing-xl) 0 var(--spacing-md);
+  position: relative;
+  overflow: hidden; 
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 123, 255, 0.08), transparent 40%);
+    animation: rotateBackground 20s linear infinite;
+  }
+  
+  .container {
+    @include container;
+    position: relative; 
+    z-index: 2;
+  }
+  
+  .footer-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+    
+    @include respond-to(md) {
+      grid-template-columns: 2fr 1fr 1fr; 
+      align-items: start; 
+    }
+    
+    .footer-brand {
+      h2 {
+        margin-top: 0;
+        font-size: 1.8rem;
+        span {
+          color: var(--color-primary);
+        }
+      }
+      p {
+        color: var(--color-text-muted);
+        max-width: 350px; 
+      }
+    }
+    
+    .footer-links {
+      h3 {
+        margin-top: 0;
+        margin-bottom: var(--spacing-md);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 1rem;
+      }
+      
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        
+        li {
+          margin-bottom: var(--spacing-xs);
+          
+          a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease, transform 0.3s ease;
+            display: inline-block; 
+            
+            &:hover {
+              color: var(--color-primary);
+              transform: translateX(5px); 
+            }
+          }
+        }
+      }
+    }
+    
+    .footer-social {
+      h3 {
+         margin-top: 0;
+         margin-bottom: var(--spacing-md);
+         text-transform: uppercase;
+         letter-spacing: 1px;
+         font-size: 1rem;
+      }
+      
+      .social-links {
+        display: flex;
+        gap: var(--spacing-sm);
+        
+        .social-link {
+          display: inline-flex; 
+          align-items: center;
+          justify-content: center;
+          width: 44px;
+          height: 44px;
+          font-size: 1.2rem;
+          color: var(--color-text-light);
+          border-radius: 50%;
+          transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+          
+          
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          backdrop-filter: blur(5px); 
+          
+          &:hover {
+            background: var(--color-primary);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(0, 123, 255, 0.2);
+          }
+        }
+      }
+    }
+  }
+  
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: var(--spacing-md);
+    text-align: center;
+    font-size: var(--font-size-sm); 
+    color: var(--color-text-muted);
+  }
+}
+
+
+@keyframes rotateBackground {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
